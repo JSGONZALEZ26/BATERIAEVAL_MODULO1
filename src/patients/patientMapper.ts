@@ -1,3 +1,4 @@
+import { parseDateParts } from "../utils/date.utils.js";
 import type { Patient } from "./patient.js";
 
 export interface PatientRow {
@@ -10,16 +11,12 @@ export interface PatientRow {
 
 // FROM DATABASE
 export function parsePatient(row: PatientRow): Patient {
-    const [year, month, day] = row.pati_birthdate
-        .split("-")
-        .map(Number);
-
     return {
         strId: row.pati_id,
         strName: row.pati_name,
         strFLastname: row.pati_flastname,
         strSLastname: row.pati_slastname,
-        dttBirthDate: new Date(year, month - 1, day)
+        dttBirthDate: new Date(row.pati_birthdate),
     };
 }
 
@@ -30,7 +27,7 @@ export function mapPatientToRow(patient: Patient): PatientRow {
     const birthdate = [
         date.getFullYear(),
         String(date.getMonth() + 1).padStart(2, "0"),
-        String(date.getDate()).padStart(2, "0")
+        String(date.getDate()).padStart(2, "0"),
     ].join("-");
 
     return {
@@ -38,6 +35,6 @@ export function mapPatientToRow(patient: Patient): PatientRow {
         pati_name: patient.strName,
         pati_flastname: patient.strFLastname,
         pati_slastname: patient.strSLastname,
-        pati_birthdate: birthdate
+        pati_birthdate: birthdate,
     };
 }

@@ -21,8 +21,7 @@ export class PatientController {
                }
 
                var patient = await this.service.getPatient(strId);
-
-               //console.log(patient);
+               
                if (patient) {
                     res.json({
                          success: true,

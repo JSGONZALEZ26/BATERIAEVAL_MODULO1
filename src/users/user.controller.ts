@@ -21,7 +21,7 @@ export class UserController {
                }
 
                var user = await this.service.getUser(strId);
-               //console.log(user);
+               
                if (user) {
                     res.json({
                          success: true,

@@ -6,6 +6,7 @@ import { createPatientModule } from "./patients/patient.module.js";
 import { createUserModule } from "./users/user.module.js";
 
 import { errorMiddleware } from "./middlewares/error.middleware.js";
+import { createEvaluationModule } from "./evaluations/evaluation.module.js";
 
 // Inicialización
 const app = express();
@@ -28,6 +29,7 @@ app.use((req, res, next) => {
 // Modules
 app.use("/api/patients", createPatientModule());
 app.use("/api/users", createUserModule());
+app.use("/api/evaluations", createEvaluationModule());
 
 // Error handling (siempre al final)
 app.use(errorMiddleware);
